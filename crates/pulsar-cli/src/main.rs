@@ -212,7 +212,7 @@ fn main() -> ExitCode {
             match pulsar_config::from_path(&path) {
                 Ok(cfg) => print_json(&cfg),
                 Err(errors) => {
-                    print_json(&serde_json::json!({ "errors": errors }));
+                    let _ = print_json(&serde_json::json!({ "errors": errors }));
                     ExitCode::from(2)
                 }
             }
@@ -282,7 +282,7 @@ fn run_fit(
     let cfg = match pulsar_config::from_path(config) {
         Ok(cfg) => cfg,
         Err(errors) => {
-            print_json(&json!({ "errors": errors }));
+            let _ = print_json(&json!({ "errors": errors }));
             return ExitCode::from(2);
         }
     };
